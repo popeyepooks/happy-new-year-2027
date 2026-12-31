@@ -3,309 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#08080a" />
   <title>Happy New Year 2027</title>
 
-  <!-- Minimalist editorial typography with graceful fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Background Audio Element -->
+  <!-- Soundtrack -->
   <audio id="bg-audio" src="./music.mp3" preload="auto" playsinline></audio>
 
-  <!-- Full-screen Canvas for Ambient Dust, Cursor Trail, and Fireworks -->
+  <!-- Lightweight 60fps Canvas (ambient motes, touch sparkles, fireworks, confetti) -->
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle Grain Texture Overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
-
-  <!-- Hairline Progress Bar -->
+  <!-- Subtle Hairline Progress Bar -->
   <div class="progress-track" aria-hidden="true">
     <div id="progress-fill" class="progress-fill"></div>
   </div>
 
-  <!-- Minimal Side Navigation Dots -->
+  <!-- Minimal Side Dots (hidden on very narrow phones) -->
   <nav class="side-dots" aria-label="Story navigation">
-    <button class="dot active" data-target="0" aria-label="Opening"></button>
-    <button class="dot" data-target="1" aria-label="Believe in your own pace"></button>
-    <button class="dot" data-target="2" aria-label="Never compare yourself"></button>
-    <button class="dot" data-target="3" aria-label="Rooting for your goals"></button>
-    <button class="dot" data-target="4" aria-label="Be gentle with yourself"></button>
-    <button class="dot" data-target="5" aria-label="Let go of 2026 noise"></button>
-    <button class="dot" data-target="6" aria-label="A quick check-in"></button>
-    <button class="dot" data-target="7" aria-label="Happy New Year 2027"></button>
+    <button class="dot active" data-target="0" type="button" aria-label="Screen 1: You are already enough"></button>
+    <button class="dot" data-target="1" type="button" aria-label="Screen 2: Burn the comparison"></button>
+    <button class="dot" data-target="2" type="button" aria-label="Screen 3: Quiet note about love"></button>
+    <button class="dot" data-target="3" type="button" aria-label="Screen 4: Always rely on me ticket"></button>
+    <button class="dot" data-target="4" type="button" aria-label="Screen 5: 2027 receipt and climax"></button>
   </nav>
 
-  <!-- Start Overlay & Music Trigger -->
-  <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-label="Start experience">
+  <!-- Full-Screen Start Overlay -->
+  <div id="start-overlay" class="start-overlay" role="dialog" aria-modal="true" aria-label="Begin experience">
     <div class="start-inner">
       <p class="eyebrow">December 31, 2026</p>
       <h1 class="start-title">A quiet moment<br />before <em>2027</em></h1>
-      <p class="start-sub">Best experienced with sound on and nowhere else to rush.</p>
+      <p class="start-sub">Turn your volume up a little. Swipe slowly when you&rsquo;re ready.</p>
       <button id="start-btn" class="start-btn" type="button">
-        <span class="btn-dot" aria-hidden="true"></span>
+        <span class="pulse-dot" aria-hidden="true"></span>
         <span>Put on your headphones &amp; tap to begin</span>
       </button>
       <p id="audio-status" class="audio-status" aria-live="polite"></p>
     </div>
   </div>
 
-  <!-- Main Scroll-Snap Story Container -->
+  <!-- Main Vertical Snap-Scrolling Story Container -->
   <main id="story-container" class="story-container">
-    <!-- Screen 1: Quiet Opening -->
+
+    <!-- Screen 1: "You Are Already Enough" Flip Card -->
     <section class="story-section active" data-index="0" id="screen-1">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content narrow reveal">
-        <p class="eyebrow">Chapter 01 &mdash; The Pause</p>
-        <h2 class="display-title">
-          Before the clock turns,<br />
-          take one slow breath.
-        </h2>
-        <p class="body-copy">
-          You made it through another whole year &mdash; the loud nights, the quiet doubts,
-          the small wins nobody saw. Tonight is just for you.
-        </p>
-        <p class="micro-hint">Tap anywhere to light a spark &middot; Scroll gently to continue</p>
+      <div class="section-glow" aria-hidden="true"></div>
+      <div class="screen-inner reveal">
+        <p class="eyebrow">01 / 05</p>
+
+        <div class="flip-scene">
+          <button
+            id="flip-card"
+            class="flip-card"
+            type="button"
+            aria-pressed="false"
+            aria-label="Tap to flip card"
+          >
+            <div class="flip-face flip-front">
+              <span class="card-kicker">Tap to flip</span>
+              <h2 class="card-headline">For the days you doubt yourself.</h2>
+              <span class="card-ornament" aria-hidden="true">&#10022;</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="card-kicker gold">For you</span>
+              <p class="card-message">
+                You don&rsquo;t need a perfect score or a spotless day to be worth choosing.
+                You are already more than enough&mdash;and some of us don&rsquo;t need a single
+                reason to stay in your corner.
+              </p>
+            </div>
+          </button>
+        </div>
+
+        <p class="tap-hint" id="flip-hint">Tap the card to turn it over</p>
       </div>
+
       <div class="scroll-cue" aria-hidden="true">
-        <span class="cue-label">scroll</span>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14M6 13l6 6 6-6" />
         </svg>
       </div>
     </section>
 
-    <!-- Screen 2: Believe in your own pace -->
+    <!-- Screen 2: "Burn the Comparison" Tap-to-Pop -->
     <section class="story-section" data-index="1" id="screen-2">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content narrow reveal">
-        <p class="eyebrow">Chapter 02 &mdash; Your Timeline</p>
-        <h2 class="display-title">
-          Believe in your<br /><em>own pace.</em>
-        </h2>
-        <p class="body-copy">
-          You are never behind. You are not late to a race nobody else is running for you.
-          Your timeline is uniquely yours &mdash; and right where you are is a real place to bloom from.
-        </p>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M6 13l6 6 6-6" />
-        </svg>
-      </div>
-    </section>
+      <div class="section-glow" aria-hidden="true"></div>
+      <div class="screen-inner reveal">
+        <p class="eyebrow">02 / 05</p>
+        <h2 class="display-title">Leave the noise<br />in <em>2026.</em></h2>
 
-    <!-- Screen 3: Never compare yourself -->
-    <section class="story-section" data-index="2" id="screen-3">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content narrow reveal">
-        <p class="eyebrow">Chapter 03 &mdash; Unmeasured Light</p>
-        <h2 class="display-title">
-          Never compare<br /><em>yourself.</em>
-        </h2>
-        <p class="body-copy">
-          Your journey, your wins, and your light can&rsquo;t be measured against anyone else&rsquo;s
-          highlight reel. What you bring into a room has never existed twice.
-        </p>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M6 13l6 6 6-6" />
-        </svg>
-      </div>
-    </section>
-
-    <!-- Screen 4: Rooting for your goals -->
-    <section class="story-section" data-index="3" id="screen-4">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content narrow reveal">
-        <p class="eyebrow">Chapter 04 &mdash; Quiet Momentum</p>
-        <h2 class="display-title">
-          Rooting for<br /><em>your goals.</em>
-        </h2>
-        <p class="body-copy">
-          Every small step counts. Keep showing up for your dreams &mdash; even on the messy,
-          half-convinced days &mdash; because you are far more capable than you realize.
-        </p>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M6 13l6 6 6-6" />
-        </svg>
-      </div>
-    </section>
-
-    <!-- Screen 5: Be gentle with yourself -->
-    <section class="story-section" data-index="4" id="screen-5">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content narrow reveal">
-        <p class="eyebrow">Chapter 05 &mdash; Softness</p>
-        <h2 class="display-title">
-          Be gentle with<br /><em>yourself.</em>
-        </h2>
-        <p class="body-copy">
-          Celebrate how far you&rsquo;ve already come, not just how far you have to go.
-          Growth doesn&rsquo;t need to be harsh to be real.
-        </p>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M6 13l6 6 6-6" />
-        </svg>
-      </div>
-    </section>
-
-    <!-- Screen 6: Burn the 2026 Overthinking -->
-    <section class="story-section" data-index="5" id="screen-6">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content medium reveal">
-        <p class="eyebrow">A Small Ritual &mdash; Let It Go</p>
-        <h2 class="display-title compact">
-          Burn the 2026<br /><em>overthinking.</em>
-        </h2>
-        <p class="body-copy compact">
-          Tap anything you&rsquo;re leaving behind &mdash; watch it shatter into gold dust.
-        </p>
-
-        <div id="burn-tags" class="burn-tags" aria-label="Things to let go of"></div>
+        <div id="burn-tags" class="burn-tags" aria-label="Thoughts to pop into golden dust"></div>
 
         <form id="burn-form" class="burn-form" autocomplete="off">
           <input
             id="burn-input"
             type="text"
-            maxlength="36"
-            placeholder="Add your own to toss into space..."
-            aria-label="Add something to let go of"
+            maxlength="34"
+            placeholder="Anything else to let go of?"
+            aria-label="Add a thought to pop"
           />
-          <button type="submit" class="ghost-btn">Release</button>
+          <button type="submit" class="ghost-btn">Pop it</button>
         </form>
 
-        <p id="burn-counter" class="burn-counter" aria-live="polite">
-          0 thoughts turned to stardust
+        <p class="supporting-copy">
+          Chase your marks at your own pace. The world is loud enough&mdash;I&rsquo;m just
+          quietly proud of every single hour you put in.
         </p>
       </div>
+
       <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 5v14M6 13l6 6 6-6" />
         </svg>
       </div>
     </section>
 
-    <!-- Screen 7: Playful Check-In (Runaway Button + Scratch Cards) -->
-    <section class="story-section" data-index="6" id="screen-7">
-      <div class="section-ambient" aria-hidden="true"></div>
-      <div class="content wide reveal">
-        <p class="eyebrow">Two Tiny Truths &amp; One Question</p>
-        <h2 class="display-title compact">
-          Before the fireworks&hellip;
+    <!-- Screen 3: The Quiet Note About Love -->
+    <section class="story-section" data-index="2" id="screen-3">
+      <div class="section-glow warm-glow" aria-hidden="true"></div>
+      <div class="screen-inner narrow reveal">
+        <p class="eyebrow gold">03 / 05</p>
+        <blockquote class="quiet-quote">
+          &ldquo;You deserve someone who notices the small things, remembers how you take
+          your silence, and never makes you wonder where you stand. He&rsquo;s lucky already,
+          even if you haven&rsquo;t met him yet&mdash;just don&rsquo;t forget what it feels
+          like to be cared for properly.&rdquo;
+        </blockquote>
+        <div class="hairline-mark" aria-hidden="true"></div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Screen 4: "Always Rely on Me" Stub / Ticket -->
+    <section class="story-section" data-index="3" id="screen-4">
+      <div class="section-glow" aria-hidden="true"></div>
+      <div class="screen-inner reveal">
+        <p class="eyebrow">04 / 05</p>
+
+        <article class="ticket" aria-label="Keepable support ticket">
+          <div class="ticket-top">
+            <span class="ticket-label">Admit One &middot; Keep Forever</span>
+            <span class="ticket-serial">NO. 2027-001</span>
+          </div>
+
+          <div class="ticket-body">
+            <h2 class="ticket-title">Always Rely on Me</h2>
+            <p class="ticket-copy">
+              Valid anytime, no expiry. 2 a.m. exam panic, bad days, or a win you want to
+              brag about&mdash;you already know where to find me. You never have to carry
+              the heavy stuff alone.
+            </p>
+          </div>
+
+          <div class="ticket-tear" aria-hidden="true">
+            <span class="notch left"></span>
+            <span class="dash"></span>
+            <span class="notch right"></span>
+          </div>
+
+          <div class="ticket-bottom">
+            <span>REDEEMABLE: 24 / 7</span>
+            <span class="ticket-gold">SCREENSHOT TO KEEP</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14M6 13l6 6 6-6" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Screen 5: The 2027 Receipt + Beat Drop Climax -->
+    <section class="story-section climax-section" data-index="4" id="screen-5">
+      <div class="section-glow climax-glow" aria-hidden="true"></div>
+      <div class="screen-inner climax-inner reveal">
+        <p class="eyebrow gold">05 / 05 &middot; January 1, 2027</p>
+
+        <h2 class="climax-title">
+          Happy New Year <span>2027</span>
         </h2>
 
-        <!-- Scratch-to-Reveal / Tap-to-Pop Cards -->
-        <div id="scratch-grid" class="scratch-grid">
-          <div class="scratch-card" data-card="0" role="button" tabindex="0" aria-label="Reveal tiny truth 1">
-            <div class="scratch-under">
-              <span class="card-tag">Tiny Truth No. 01</span>
-              <p class="card-note" id="note-0"></p>
-            </div>
-            <canvas class="scratch-cover"></canvas>
-            <span class="scratch-hint">Scratch or tap to reveal</span>
+        <!-- Minimalist Digital Receipt -->
+        <div class="receipt" aria-label="2027 summary receipt">
+          <div class="receipt-head">
+            <span>THE 2027 RECEIPT</span>
+            <span>00:00</span>
           </div>
-
-          <div class="scratch-card" data-card="1" role="button" tabindex="0" aria-label="Reveal tiny truth 2">
-            <div class="scratch-under">
-              <span class="card-tag">Tiny Truth No. 02</span>
-              <p class="card-note" id="note-1"></p>
-            </div>
-            <canvas class="scratch-cover"></canvas>
-            <span class="scratch-hint">Scratch or tap to reveal</span>
-          </div>
+          <ul class="receipt-list">
+            <li><span>Self-doubt</span><strong>Uninstalled</strong></li>
+            <li><span>Comparison</span><strong>Muted</strong></li>
+            <li><span>Your marks &amp; goals</span><strong>In motion</strong></li>
+            <li><span>The right love</span><strong>Worth the wait</strong></li>
+            <li class="receipt-secret"><span>My favorite part of 2026</span><strong>Still not saying it out loud</strong></li>
+          </ul>
+          <div class="receipt-foot">THANK YOU FOR BEING YOU</div>
         </div>
 
-        <!-- Runaway "Doubt" Button -->
-        <div class="ready-box">
-          <p class="ready-question">Ready to crush 2027?</p>
-          <div id="runaway-arena" class="runaway-arena">
+        <!-- Runaway "Doubt" Button Mini-Prompt -->
+        <div class="ready-wrap">
+          <p class="ready-label">Ready to crush 2027?</p>
+          <div class="ready-actions">
             <button id="yes-btn" class="primary-btn" type="button">Yes!</button>
             <button id="doubt-btn" class="ghost-btn runaway-btn" type="button">Maybe later...</button>
           </div>
           <p id="ready-feedback" class="ready-feedback" aria-live="polite"></p>
         </div>
-      </div>
-      <div class="scroll-cue" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 5v14M6 13l6 6 6-6" />
-        </svg>
-      </div>
-    </section>
 
-    <!-- Screen 8: The Climax -->
-    <section class="story-section climax-section" data-index="7" id="screen-8">
-      <div class="section-ambient climax-ambient" aria-hidden="true"></div>
-      <div class="content medium reveal">
-        <p class="eyebrow gold">January 1, 2027</p>
-        <h2 class="climax-title">
-          <span class="line-sm">Happy New Year</span>
-          <span class="line-yr">2027</span>
-        </h2>
-        <p class="body-copy closing-note">
-          Here&rsquo;s to unhurried mornings, brave little leaps, softer thoughts,
-          and every quiet dream finally finding its light. I&rsquo;m cheering for you
-          &mdash; today, and all year long.
-        </p>
-
-        <div class="climax-actions">
-          <button id="boost-btn" class="primary-btn gold-btn" type="button">
-            Send Me a Little Boost
-          </button>
-        </div>
-
+        <!-- Affirmations & Confetti Boost -->
+        <button id="boost-btn" class="boost-btn" type="button">
+          Send Me a Little Boost
+        </button>
         <p id="boost-toast" class="boost-toast" aria-live="polite"></p>
       </div>
     </section>
+
   </main>
 
-  <!-- Sleek Glassmorphic Floating Control Bar -->
-  <div id="control-bar" class="control-bar" aria-label="Experience controls">
-    <div class="eq-bars" id="eq-bars" aria-hidden="true">
+  <!-- Floating Glassmorphic Bottom Control Pill -->
+  <div class="control-bar" role="region" aria-label="Playback controls">
+    <div class="eq-bars" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
 
-    <button id="play-toggle" class="ctrl-btn" type="button" title="Play / Pause" aria-label="Play or pause music">
-      <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+    <button id="play-toggle" class="ctrl-btn" type="button" aria-label="Play or pause music" title="Play / Pause">
+      <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
         <rect x="6" y="5" width="4" height="14" rx="1" />
         <rect x="14" y="5" width="4" height="14" rx="1" />
       </svg>
-      <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="display:none">
+      <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none">
         <path d="M7 5.5v13l11-6.5z" />
       </svg>
     </button>
 
-    <button id="autoscroll-toggle" class="ctrl-btn is-on" type="button" title="Toggle Auto-Scroll" aria-label="Toggle auto-scroll">
+    <button id="autoscroll-toggle" class="ctrl-btn is-on" type="button" aria-label="Toggle auto-scroll" title="Auto-Scroll On/Off">
       <span class="ctrl-text">Auto</span>
     </button>
 
-    <button id="mute-toggle" class="ctrl-btn" type="button" title="Mute / Unmute" aria-label="Mute or unmute music">
-      <svg class="icon-vol" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <button id="mute-toggle" class="ctrl-btn" type="button" aria-label="Mute or unmute music" title="Mute / Unmute">
+      <svg class="icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M11 5L6 9H2v6h4l5 4V5z" />
         <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-        <path d="M18.8 5.2a9 9 0 0 1 0 13.6" />
       </svg>
-      <svg class="icon-mute" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+      <svg class="icon-mute" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none">
         <path d="M11 5L6 9H2v6h4l5 4V5z" />
         <line x1="22" y1="9" x2="16" y2="15" />
         <line x1="16" y1="9" x2="22" y2="15" />
       </svg>
     </button>
 
-    <button id="replay-btn" class="ctrl-btn" type="button" title="Replay from start" aria-label="Replay experience">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <button id="replay-btn" class="ctrl-btn" type="button" aria-label="Replay from start" title="Replay">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
         <path d="M3 3v5h5" />
       </svg>
