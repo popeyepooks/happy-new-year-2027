@@ -67,7 +67,7 @@ const ctx = fxCanvas.getContext("2d");
    ========================================================================== */
 const MAX_PARTICLES = 180;
 const MAX_SPARKLES = 48;
-const GOLD_PALETTE = ["#f5f1e8", "#e6d1a5", "#d3b276", "#c9a76a", "#fff7e2"];
+const GOLD_PALETTE = ["#fff5f8", "#f4b8c8", "#e598ad", "#d8839b", "#fce4ec"];
 
 let audioCtx = null;
 let analyser = null;
@@ -285,7 +285,7 @@ function render(now) {
     const a = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle)) + smoothedBeat * 0.16;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.r + smoothedBeat * 0.6, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(230, 209, 165, ${Math.min(0.85, a).toFixed(3)})`;
+    ctx.fillStyle = `rgba(244, 184, 200, ${Math.min(0.85, a).toFixed(3)})`;
     ctx.fill();
   }
 
