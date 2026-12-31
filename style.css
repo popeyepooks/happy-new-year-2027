@@ -4,15 +4,15 @@
    ========================================================================== */
 
 :root {
-  --bg: #08080a;
-  --surface: rgba(245, 241, 232, 0.045);
-  --surface-strong: rgba(22, 20, 19, 0.86);
-  --ivory: #f5f1e8;
-  --ivory-dim: rgba(245, 241, 232, 0.72);
-  --ivory-muted: rgba(245, 241, 232, 0.45);
-  --champagne: #e6d1a5;
-  --gold: #c9a76a;
-  --hairline: rgba(245, 241, 232, 0.14);
+  --bg: #090708;
+  --surface: rgba(255, 245, 248, 0.045);
+  --surface-strong: rgba(24, 18, 21, 0.88);
+  --ivory: #fff5f8;
+  --ivory-dim: rgba(255, 245, 248, 0.74);
+  --ivory-muted: rgba(255, 245, 248, 0.46);
+  --champagne: #f4b8c8;
+  --gold: #d8839b;
+  --hairline: rgba(255, 245, 248, 0.14);
   --beat: 0; /* Live 0..1 bass pulse from Web Audio API */
 
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -464,6 +464,16 @@ button {
 }
 
 /* ---------- Screen 2: Burn the Comparison ---------- */
+.action-cue {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  opacity: 0.88;
+  margin-bottom: 14px;
+}
+
 .burn-tags {
   display: flex;
   flex-wrap: wrap;
@@ -476,13 +486,14 @@ button {
 .burn-pill {
   padding: 12px 22px;
   border-radius: 999px;
-  border: 1px solid rgba(230, 209, 165, 0.45);
-  background: rgba(230, 209, 165, 0.08);
+  border: 1px solid rgba(244, 184, 200, 0.55);
+  background: rgba(244, 184, 200, 0.12);
   color: var(--champagne);
   font-size: 0.94rem;
   font-weight: 400;
   letter-spacing: 0.01em;
   cursor: pointer;
+  box-shadow: 0 0 18px rgba(244, 184, 200, 0.14);
   transition: transform 0.25s ease, opacity 0.35s ease, background 0.25s ease;
 }
 
