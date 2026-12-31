@@ -652,18 +652,18 @@ button {
   right: -10px;
 }
 
-/* ---------- Screen 5: 2027 Receipt + Beat Drop Climax ---------- */
+/* ---------- Screen 5: Minimal Cinematic Finale + Beat Drop Climax ---------- */
 .climax-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .climax-title {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.9rem, 7.6vw, 3rem);
+  font-size: clamp(2.1rem, 8.6vw, 3.3rem);
   line-height: 1.05;
   color: var(--ivory);
   margin-bottom: 2px;
@@ -671,73 +671,17 @@ button {
 
 .climax-title span {
   color: var(--champagne);
-  text-shadow: 0 0 calc(20px + var(--beat) * 26px) rgba(230, 209, 165, 0.42);
+  text-shadow: 0 0 calc(20px + var(--beat) * 26px) rgba(244, 184, 200, 0.42);
 }
 
-.receipt {
-  width: 100%;
-  max-width: 356px;
-  border-radius: 14px;
-  border: 1px dashed rgba(230, 209, 165, 0.32);
-  background: rgba(18, 17, 15, 0.88);
-  padding: 14px 16px;
-  font-family: var(--font-mono);
-  font-size: clamp(0.66rem, 2.6vw, 0.72rem);
-  text-align: left;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
-}
-
-.receipt-head,
-.receipt-foot {
-  display: flex;
-  justify-content: space-between;
-  color: var(--ivory-muted);
-  letter-spacing: 0.12em;
-  font-size: 0.6rem;
-}
-
-.receipt-head {
-  padding-bottom: 8px;
-  margin-bottom: 8px;
-  border-bottom: 1px dashed rgba(245, 241, 232, 0.14);
-}
-
-.receipt-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.receipt-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
+.climax-closing {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.12rem, 4.2vw, 1.38rem);
+  line-height: 1.5;
   color: var(--ivory-dim);
-}
-
-.receipt-list li strong {
-  font-weight: 500;
-  color: var(--ivory);
-  text-align: right;
-}
-
-.receipt-list li.receipt-secret {
-  margin-top: 4px;
-  padding-top: 7px;
-  border-top: 1px dotted rgba(230, 209, 165, 0.25);
-}
-
-.receipt-list li.receipt-secret strong {
-  color: var(--champagne);
-}
-
-.receipt-foot {
-  justify-content: center;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed rgba(245, 241, 232, 0.14);
+  max-width: 340px;
+  margin-bottom: 6px;
 }
 
 /* Runaway "Doubt" Button */
