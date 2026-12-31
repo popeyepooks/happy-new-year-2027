@@ -1,49 +1,26 @@
 # Happy New Year 2027
 
-A minimalist, audio-reactive, single-page New Year experience built with pure **HTML, CSS, and JavaScript** — zero backend, zero build steps, ready to drop straight onto GitHub Pages.
+A mobile-first, audio-reactive, single-page New Year website built with pure **HTML, CSS, and JavaScript** — zero backend, zero build steps, ready for GitHub Pages.
 
 ## Files
 
-- `index.html` — Full-screen story screens, interactive widgets, start overlay, and floating glassmorphic control bar.
-- `style.css` — Dark-mode minimalist typography, beat-reactive ambient glow, snap-scrolling layout, and mobile responsiveness.
-- `script.js` — Web Audio API beat detection, timestamped guided scroll, burn-the-overthinking tags, scratch-to-reveal cards, runaway "doubt" button, canvas fireworks, and affirmations.
-- `music.mp3` — Your soundtrack (copied from `Desktop/THE/Loving Machine Tvgirl csm edit .mp3`).
+- `index.html` — Start overlay, 5 full-screen snap-scrolling story screens (Flip Card, Burn the Comparison, Quiet Note About Love, Keepable Ticket, 2027 Receipt + Climax), and floating bottom control pill.
+- `style.css` — Mobile-first `100dvh` layout, `env(safe-area-inset-*)` padding, fluid `clamp()` typography, 44×44px minimum touch targets, and warm obsidian/champagne/ivory styling.
+- `script.js` — Web Audio API beat pulsing, customizable auto-scroll timestamps, haptics (`navigator.vibrate`), runaway doubt button, capped 60fps fireworks canvas, and affirmations.
+- `music.mp3` — Soundtrack copied from `OneDrive\Desktop\THE\Loving Machine - TV Girl #shorts #lyrics #edit.mp3` (~945 KB, ~24.1s).
 
-## 1. Swapping the Song
+## Customizing
 
-Replace `./music.mp3` with any `.mp3` file you like, keeping the exact filename `music.mp3` (next to `index.html`).
+Open `script.js` and edit the top three constants:
 
-> Tip: If you open `index.html` via `file://` directly, some browsers restrict Web Audio API beat analysis on local files. For full audio-reactive visuals, test it via a local server (`python -m http.server 8000` or VS Code Live Server) or directly on GitHub Pages.
+- `SCROLL_TIMESTAMPS` — Seconds into `./music.mp3` when each screen auto-scrolls into view (currently `[0, 4.5, 9.0, 14.0, 19.0]` for the 24.1s track).
+- `BIG_DROP_TIMESTAMP` — Second that triggers the fireworks climax (currently `19.0`).
+- `DEFAULT_BURN_TAGS` — Starting pill tags on Screen 2 (currently `["Feeling behind"]`).
+- `AFFIRMATIONS` — Notes fired by the **Send Me a Little Boost** button.
 
-## 2. Syncing Scroll Timestamps to the Song
+## Enabling GitHub Pages
 
-Open `script.js` and edit the top two constants:
-
-```js
-// Seconds into the song when each screen should smoothly scroll into view:
-// [Screen1, Screen2, Screen3, Screen4, Screen5, Screen6(Burn), Screen7(Check-in), Screen8(2027 Drop)]
-const SCROLL_TIMESTAMPS = [0, 6, 12, 18, 24, 30, 38, 46];
-
-// Exact second of the big drop for the fireworks finale:
-const BIG_DROP_TIMESTAMP = 46;
-```
-
-She can also toggle **Auto** off in the floating control bar anytime and manually snap-scroll at her own pace.
-
-## 3. Customizing the Notes & Quirky Pop-Ups
-
-Everything you might want to personalize lives right at the top of `script.js`:
-
-- `DEFAULT_BURN_TAGS` — Floating pill tags for **Burn the 2026 Overthinking**.
-- `TINY_TRUTHS` — The two hidden notes inside the **Scratch-to-Reveal / Tap-to-Pop** cards.
-- `AFFIRMATIONS` — Random affirmations fired by the **Send Me a Little Boost** button.
-
-To tweak the story headlines or closing note, edit the text inside `index.html`.
-
-## 4. Deploying on GitHub Pages
-
-1. Create a new public repository on GitHub (e.g. `happy-new-year-2027`).
-2. Upload `index.html`, `style.css`, `script.js`, and `music.mp3` to the root of the repository.
-3. Go to **Settings → Pages**.
-4. Under **Source**, choose **Deploy from a branch**, select `main` and `/ (root)`, and click **Save**.
-5. Share the live `https://<your-username>.github.io/happy-new-year-2027/` link!
+1. Push this branch to GitHub.
+2. Open your repository **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
+4. Visit `https://<your-username>.github.io/<repo-name>/` on your phone with headphones on.
